@@ -1,0 +1,40 @@
+---
+import Section from "./Section.astro";
+
+const EXPERIENCE = [
+    {
+        date: "Ene 2021 - Dic 2022",
+        title: "Call Center Specialist",
+        description:
+            "Gestión y resolución de solicitudes mediante plataformas CRM y sistemas internos. Registro y seguimiento de incidencias técnicas en software corporativo. Soporte a usuarios y orientación en el uso de plataformas digitales. Aplicación de protocolos de servicio y comunicación efectiva con clientes.",
+    },
+];
+---
+
+<Section id="experience" class="scroll-mt-20">
+    <h2
+        class="text-white text-[22px] font-bold leading-tight tracking-[-0.015em] px-4 pb-3 pt-10"
+    >
+        Experiencia laboral
+    </h2>
+    <div
+        class="relative flex flex-col gap-8 p-4 before:absolute before:left-[23px] before:top-2 before:h-full before:w-px before:bg-white/10 sm:before:left-6"
+    >
+        {
+            EXPERIENCE.map((exp) => (
+                <div class="relative pl-10 sm:pl-12">
+                    <div class="absolute -left-1.5 top-1 flex h-6 w-6 items-center justify-center rounded-full bg-primary ring-8 ring-background-dark sm:h-8 sm:w-8">
+                        <span class="material-symbols-outlined text-base text-white sm:text-lg">
+                            business_center
+                        </span>
+                    </div>
+                    <h3 class="text-lg font-bold text-white">{exp.title}</h3>
+                    <p class="text-sm font-medium text-[#A0AEC0]">{exp.date}</p>
+                    <p class="mt-2 text-base text-[#A0AEC0]">
+                        {exp.description}
+                    </p>
+                </div>
+            ))
+        }
+    </div>
+</Section>

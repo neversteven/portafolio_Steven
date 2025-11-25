@@ -1,0 +1,93 @@
+---
+import Section from "./Section.astro";
+---
+
+<Section id="contact" class="scroll-mt-20">
+    <h2
+        class="text-white text-[22px] font-bold leading-tight tracking-[-0.015em] px-4 pb-3 pt-10"
+    >
+        Contacto
+    </h2>
+    <div class="p-4">
+        <div class="rounded-lg border border-white/10 bg-white/5 p-6 sm:p-8">
+            <form id="contact-form" class="flex flex-col gap-6">
+                <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
+                    <div>
+                        <label
+                            class="mb-2 block text-sm font-medium text-white"
+                            for="name">Nombre</label
+                        >
+                        <input
+                            class="w-full rounded-lg border border-white/20 bg-background-dark px-4 py-2 text-white placeholder:text-gray-500 focus:border-primary focus:ring-primary focus:outline-none"
+                            id="name"
+                            name="name"
+                            placeholder="Tu nombre"
+                            required
+                            type="text"
+                        />
+                    </div>
+                    <div>
+                        <label
+                            class="mb-2 block text-sm font-medium text-white"
+                            for="email">Email</label
+                        >
+                        <input
+                            class="w-full rounded-lg border border-white/20 bg-background-dark px-4 py-2 text-white placeholder:text-gray-500 focus:border-primary focus:ring-primary focus:outline-none"
+                            id="email"
+                            name="email"
+                            placeholder="Tu email"
+                            required
+                            type="email"
+                        />
+                    </div>
+                </div>
+                <div>
+                    <label
+                        class="mb-2 block text-sm font-medium text-white"
+                        for="message">Mensaje</label
+                    >
+                    <textarea
+                        class="w-full rounded-lg border border-white/20 bg-background-dark px-4 py-2 text-white placeholder:text-gray-500 focus:border-primary focus:ring-primary focus:outline-none"
+                        id="message"
+                        name="message"
+                        placeholder="Tu mensaje"
+                        required
+                        rows="4"></textarea>
+                </div>
+                <button
+                    class="flex w-full cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-5 bg-primary text-white text-base font-bold leading-normal tracking-[0.015em] transition-opacity hover:opacity-90 sm:w-auto sm:self-end"
+                    type="submit"
+                >
+                    <span class="truncate">Enviar mensaje</span>
+                </button>
+            </form>
+        </div>
+    </div>
+</Section>
+
+<script>
+    document
+        .getElementById("contact-form")
+        ?.addEventListener("submit", function (e) {
+            e.preventDefault();
+
+            const name = (document.getElementById("name") as HTMLInputElement)
+                .value;
+            const email = (document.getElementById("email") as HTMLInputElement)
+                .value;
+            const message = (
+                document.getElementById("message") as HTMLTextAreaElement
+            ).value;
+
+            const subject = encodeURIComponent(
+                `Contacto desde el portafolio - ${name}`,
+            );
+            const body = encodeURIComponent(
+                `Nombre: ${name}\nEmail: ${email}\n\nMensaje:\n${message}`,
+            );
+
+            const mailtoLink = `mailto:stevenpardo731@gmail.com?subject=${subject}&body=${body}`;
+
+            window.open(mailtoLink, "_blank");
+        });
+</script>

@@ -1,0 +1,44 @@
+---
+import Section from "./Section.astro";
+
+const CERTIFICATES = [
+  {
+    title: "Aprendizaje con IA: personalizando tu rutina con ChatGPT",
+    issuer: "Alura Latam",
+    date: "Sep 2025",
+    link: "https://app.aluracursos.com/certificate/90c25449-26dc-4eb9-8fff-f0973df049d8?lang",
+  },
+  {
+    title: "Formación Lógica de programación con JavaScript",
+    issuer: "Alura Latam",
+    date: "Sep 2025",
+    link: "https://app.aluracursos.com/degree/certificate/64bb324c-fb11-4285-9f3f-3dde44e27b5c?lang",
+  },
+];
+---
+
+<Section id="courses" class="scroll-mt-20">
+  <h2
+    class="text-white text-[22px] font-bold leading-tight tracking-[-0.015em] px-4 pb-3 pt-10"
+  >
+    Cursos y certificados
+  </h2>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4 p-4">
+    {
+      CERTIFICATES.map(({ title, issuer, date, link }) => (
+        <a
+          href={link}
+          target="_blank"
+          class="block p-6 bg-white/5 border border-white/10 rounded-lg shadow hover:bg-white/10 transition group"
+        >
+          <h5 class="mb-2 text-xl font-bold tracking-tight text-white group-hover:text-primary transition-colors">
+            {title}
+          </h5>
+          <p class="font-normal text-[#A0AEC0]">
+            {issuer} • {date}
+          </p>
+        </a>
+      ))
+    }
+  </div>
+</Section>
